@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Science Experiments · PM SHRI
-Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
+  <title>Science Experiments · PM SHRI Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
   <style>
     :root {
       --hd: #ffe600;
@@ -106,20 +105,20 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 30px 100px;
+      padding: 24px 80px 10px;
       overflow-y: auto;
     }
     .welcome {
-      font-size: 52px;
+      font-size: 44px;
       font-weight: 700;
-      margin: 0 0 16px;
+      margin: 0 0 12px;
       letter-spacing: -0.5px;
       color: var(--ink);
     }
     .sub {
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 400;
-      margin-bottom: 48px;
+      margin-bottom: 24px;
       color: #5e3e0e;
       text-align: center;
       max-width: 1400px;
@@ -127,19 +126,19 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
     }
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px 36px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px 20px;
       width: 100%;
-      max-width: 1600px;
+      max-width: 1720px;
       justify-items: center;
-      padding-bottom: 20px;
+      padding-bottom: 10px;
     }
     .card {
       width: 100%;
-      max-width: 480px;
+      max-width: 300px;
       background: #fff;
-      border-radius: 32px;
-      box-shadow: 0 12px 0 #c9b547, 0 18px 28px rgba(0, 0, 0, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 8px 0 #c9b547, 0 12px 20px rgba(0, 0, 0, 0.10);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -152,8 +151,8 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
     }
     .card:hover,
     .card:focus-visible {
-      transform: translateY(-8px);
-      box-shadow: 0 18px 0 #c9b547, 0 24px 36px rgba(0, 0, 0, 0.2);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 0 #c9b547, 0 18px 28px rgba(0, 0, 0, 0.18);
       background: #fffef5;
     }
     .card:focus-visible {
@@ -162,37 +161,43 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
     }
     .card-top {
       background: var(--hd);
-      padding: 24px 24px 16px;
+      padding: 16px 16px 10px;
       border-bottom: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
     .card-icon {
-      font-size: 72px;
+      font-size: 48px;
       line-height: 1;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .card-title {
-      font-size: 32px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.15;
       color: var(--ink);
+      word-break: break-word;
     }
     .card-desc {
-      padding: 20px 24px 26px;
-      font-size: 22px;
-      line-height: 1.4;
+      padding: 12px 14px 16px;
+      font-size: 17px;
+      line-height: 1.35;
       color: #3b2b10;
       flex: 1;
       background: #fffcf0;
+      text-align: center;
     }
     .card-tag {
       display: inline-block;
       background: var(--ins);
-      padding: 6px 16px;
+      padding: 4px 14px;
       border-radius: 40px;
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
-      margin-top: 12px;
+      margin-top: 10px;
       border: 2px solid var(--ink);
     }
     .card[data-color="green"] .card-top { background: #b8e6b0; }
@@ -225,7 +230,6 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
 <div id="stage">
   <header>
     <div class="logo">
-      <!-- Placeholder KVS logo: same base64 as original (or a simple inline SVG if preferred) -->
       <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#3d2700" stroke-width="3"/>
         <text x="50" y="68" font-size="52" text-anchor="middle" font-weight="bold" fill="#3d2700" font-family="Arial">KV</text>
@@ -237,7 +241,8 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
 
   <main id="landing">
     <h1 class="welcome">🔬 Experiments &amp; Activities</h1>
-    
+    <p class="sub">Click any box below to launch the interactive experiment.</p>
+
     <div class="card-grid">
       <!-- Card 1: Electrolysis of Water -->
       <a class="card" href="5.%20Electrolysis.html" target="_blank" rel="noopener" data-color="yellow">
@@ -251,7 +256,7 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
         </div>
       </a>
 
-      <!-- Card 2: Photosynthesis -->
+      <!-- Card 2: Lead Nitrate Thermal Decomposition -->
       <a class="card" href="1.%20Lead%20Nitrate%20Thermal%20Decomposition.html" target="_blank" rel="noopener" data-color="green">
         <div class="card-top">
           <div class="card-icon">🌿☀️</div>
@@ -263,7 +268,7 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
         </div>
       </a>
 
-      <!-- Card 3: Transpiration -->
+      <!-- Card 3: Carbon Dioxide Test -->
       <a class="card" href="2.%20Carbon%20dioxide%20test.html" target="_blank" rel="noopener" data-color="blue">
         <div class="card-top">
           <div class="card-icon">🍃💨</div>
@@ -275,7 +280,7 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
         </div>
       </a>
 
-      <!-- Card 4: Soil Erosion -->
+      <!-- Card 4: Natural Acids -->
       <a class="card" href="3.%20Natural%20Acids.html" target="_blank" rel="noopener" data-color="orange">
         <div class="card-top">
           <div class="card-icon">🌱🌧️</div>
@@ -287,7 +292,7 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
         </div>
       </a>
 
-      <!-- Card 5: Deforestation & Carbon -->
+      <!-- Card 5: Electrolysis (second) -->
       <a class="card" href="4.%20Electrolysis.html" target="_blank" rel="noopener" data-color="pink">
         <div class="card-top">
           <div class="card-icon">🌳🏭</div>
@@ -301,13 +306,12 @@ Kendriya Vidyalaya No.2 Belagavi Cantt.</title>
     </div>
   </main>
 
-  <footer> PM SHRI
-Kendriya Vidyalaya No.2 Belagavi Cantt. Science Activities</footer>
+  <footer>PM SHRI Kendriya Vidyalaya No.2 Belagavi Cantt. Science Activities</footer>
 </div>
 
 <script>
   (function() {
-    // Same scaling logic as the other pages to fit 1920x1080 into any viewport
+    // Scale the 1920x1080 stage to fit any viewport
     function scaleStage() {
       const stage = document.getElementById('stage');
       if (!stage) return;
@@ -315,7 +319,6 @@ Kendriya Vidyalaya No.2 Belagavi Cantt. Science Activities</footer>
       const winH = window.innerHeight;
       const scale = Math.min(winW / 1920, winH / 1080);
       stage.style.transform = `scale(${scale})`;
-      // center the stage
       const leftOffset = (winW - 1920 * scale) / 2;
       const topOffset = (winH - 1080 * scale) / 2;
       stage.style.left = leftOffset + 'px';
@@ -325,13 +328,6 @@ Kendriya Vidyalaya No.2 Belagavi Cantt. Science Activities</footer>
     window.addEventListener('resize', scaleStage);
     window.addEventListener('load', scaleStage);
     scaleStage();
-
-    // Optional: add keyboard support to cards (already are <a> tags, so fine)
-    // Just ensure that if user presses Enter while a card is focused, it opens.
-    // Native anchor handles that.
-
-    // Optional: highlight on focus using CSS already.
-    // Add click feedback (already hover/focus)
   })();
 </script>
 </body>
