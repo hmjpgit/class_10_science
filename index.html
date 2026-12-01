@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science Experiments · KV No.2 Belagavi</title>
+  <style>
+    :root {
+      --hd: #ffe600;
+      --lt: #fffcdb;
+      --ins: #fff48c;
+      --ink: #3d2700;
+      --ok: #0a6b34;
+      --okbg: #b8e6b0;
+      --bad: #a8201a;
+      --badbg: #ffc9c4;
+      --sel: #ffa94d;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #fff7bd;
+      font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+    }
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+      background: var(--lt);
+    }
+    header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 150px;
+      background: var(--hd);
+    }
+    .logo {
+      position: absolute;
+      left: 36px;
+      top: 20px;
+      width: 112px;
+      height: 112px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo img {
+      width: 90px;
+    }
+    .school {
+      position: absolute;
+      left: 182px;
+      top: 28px;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 46px;
+    }
+    .topic {
+      position: absolute;
+      left: 1127px;
+      top: 16px;
+      width: 758px;
+      height: 118px;
+      background: #fff;
+      padding: 14px 36px;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 46px;
+    }
+    .topic b {
+      font-weight: 700;
+    }
+    footer {
+      position: absolute;
+      left: 0;
+      top: 1012px;
+      width: 1920px;
+      height: 68px;
+      background: var(--hd);
+      text-align: right;
+      padding: 0 30px;
+      line-height: 68px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    /* Landing page specific */
+    #landing {
+      position: absolute;
+      left: 0;
+      top: 150px;
+      width: 1920px;
+      height: 862px;
+      background: var(--lt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 100px;
+      overflow-y: auto;
+    }
+    .welcome {
+      font-size: 52px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    .sub {
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 48px;
+      color: #5e3e0e;
+      text-align: center;
+      max-width: 1400px;
+      line-height: 1.3;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 36px;
+      width: 100%;
+      max-width: 1600px;
+      justify-items: center;
+      padding-bottom: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 32px;
+      box-shadow: 0 12px 0 #c9b547, 0 18px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid var(--ink);
+      outline: none;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 0 #c9b547, 0 24px 36px rgba(0, 0, 0, 0.2);
+      background: #fffef5;
+    }
+    .card:focus-visible {
+      outline: 4px solid var(--sel);
+      outline-offset: 4px;
+    }
+    .card-top {
+      background: var(--hd);
+      padding: 24px 24px 16px;
+      border-bottom: 3px solid var(--ink);
+    }
+    .card-icon {
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .card-desc {
+      padding: 20px 24px 26px;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #3b2b10;
+      flex: 1;
+      background: #fffcf0;
+    }
+    .card-tag {
+      display: inline-block;
+      background: var(--ins);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 12px;
+      border: 2px solid var(--ink);
+    }
+    .card[data-color="green"] .card-top { background: #b8e6b0; }
+    .card[data-color="orange"] .card-top { background: #ffd9a8; }
+    .card[data-color="blue"] .card-top { background: #c6dcff; }
+    .card[data-color="pink"] .card-top { background: #ffc9c4; }
+    .card[data-color="yellow"] .card-top { background: #ffe600; }
+    /* scrollbar */
+    #landing::-webkit-scrollbar {
+      width: 12px;
+    }
+    #landing::-webkit-scrollbar-track {
+      background: #f5e9b0;
+      border-radius: 10px;
+    }
+    #landing::-webkit-scrollbar-thumb {
+      background: #c9b547;
+      border-radius: 10px;
+      border: 2px solid #f5e9b0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="logo">
+      <!-- Placeholder KVS logo: same base64 as original (or a simple inline SVG if preferred) -->
+      <svg width="90" height="90" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#3d2700" stroke-width="3"/>
+        <text x="50" y="68" font-size="52" text-anchor="middle" font-weight="bold" fill="#3d2700" font-family="Arial">KV</text>
+      </svg>
+    </div>
+    <div class="school">KV No.2 Belagavi</div>
+    <div class="topic">Our Environment <b>· Class VII Science</b></div>
+  </header>
+
+  <main id="landing">
+    <h1 class="welcome">🔬 Experiments &amp; Activities</h1>
+    <p class="sub">Click any card below to launch the interactive experiment. All five activities follow the same clear template — instructions on the left, workspace on the right.</p>
+
+    <div class="card-grid">
+      <!-- Card 1: Electrolysis of Water -->
+      <a class="card" href="5.%20Electrolysis.html" target="_blank" rel="noopener" data-color="yellow">
+        <div class="card-top">
+          <div class="card-icon">⚡💧</div>
+          <div class="card-title">Electrolysis of Water</div>
+        </div>
+        <div class="card-desc">
+          Split water into hydrogen and oxygen using electric current. Identify gases at each electrode.
+          <div><span class="card-tag">Experiment 5</span></div>
+        </div>
+      </a>
+
+      <!-- Card 2: Photosynthesis -->
+      <a class="card" href="1.%20Photosynthesis.html" target="_blank" rel="noopener" data-color="green">
+        <div class="card-top">
+          <div class="card-icon">🌿☀️</div>
+          <div class="card-title">Photosynthesis</div>
+        </div>
+        <div class="card-desc">
+          Discover how green plants make food using sunlight, water and carbon dioxide.
+          <div><span class="card-tag">Experiment 1</span></div>
+        </div>
+      </a>
+
+      <!-- Card 3: Transpiration -->
+      <a class="card" href="2.%20Transpiration.html" target="_blank" rel="noopener" data-color="blue">
+        <div class="card-top">
+          <div class="card-icon">🍃💨</div>
+          <div class="card-title">Transpiration</div>
+        </div>
+        <div class="card-desc">
+          Observe water loss from leaves through stomata and how it creates a pull in the plant.
+          <div><span class="card-tag">Experiment 2</span></div>
+        </div>
+      </a>
+
+      <!-- Card 4: Soil Erosion -->
+      <a class="card" href="3.%20Soil%20Erosion.html" target="_blank" rel="noopener" data-color="orange">
+        <div class="card-top">
+          <div class="card-icon">🌱🌧️</div>
+          <div class="card-title">Soil Erosion</div>
+        </div>
+        <div class="card-desc">
+          Compare bare soil and vegetation cover. See how roots protect soil from washing away.
+          <div><span class="card-tag">Experiment 3</span></div>
+        </div>
+      </a>
+
+      <!-- Card 5: Deforestation & Carbon -->
+      <a class="card" href="4.%20Deforestation.html" target="_blank" rel="noopener" data-color="pink">
+        <div class="card-top">
+          <div class="card-icon">🌳🏭</div>
+          <div class="card-title">Deforestation &amp; Carbon</div>
+        </div>
+        <div class="card-desc">
+          Simulate the effect of cutting down trees on atmospheric carbon dioxide levels.
+          <div><span class="card-tag">Experiment 4</span></div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>KV No.2 Belagavi · Science Activities · Click a card to begin</footer>
+</div>
+
+<script>
+  (function() {
+    // Same scaling logic as the other pages to fit 1920x1080 into any viewport
+    function scaleStage() {
+      const stage = document.getElementById('stage');
+      if (!stage) return;
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      const scale = Math.min(winW / 1920, winH / 1080);
+      stage.style.transform = `scale(${scale})`;
+      // center the stage
+      const leftOffset = (winW - 1920 * scale) / 2;
+      const topOffset = (winH - 1080 * scale) / 2;
+      stage.style.left = leftOffset + 'px';
+      stage.style.top = topOffset + 'px';
+      stage.style.position = 'absolute';
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    scaleStage();
+
+    // Optional: add keyboard support to cards (already are <a> tags, so fine)
+    // Just ensure that if user presses Enter while a card is focused, it opens.
+    // Native anchor handles that.
+
+    // Optional: highlight on focus using CSS already.
+    // Add click feedback (already hover/focus)
+  })();
+</script>
+</body>
+</html>
